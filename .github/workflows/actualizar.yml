@@ -32,7 +32,7 @@ jobs:
       - name: Armar la página (sin costos)
         run: |
           mkdir _site
-          cp -r index.html logo.png productos.js img _site/
+          cp -r index.html logo.png productos.js img fondos _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

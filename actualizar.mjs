@@ -19,6 +19,20 @@ const CATEGORIAS = {
   'cat-1790438344618-xu9oaa4n6': 'Autos', 'cat-1790438344618-xxuzcxtp4': 'Bebés y niños', 'cat-1791099184499-tzj7pi7l8': 'Ventiladores',
   'cat-1793234391156-k6paj1gw2': 'Juguetes', 'cat-1791909989422-1nubio6g8': 'Iluminación',
 };
+// Si el importador crea una categoría nueva (no está arriba), se adivina por el nombre del producto para que caiga en su temporada.
+const ADIVINAR = [
+  [/navide|navidad|papa noel|grinch/, 'Navidad'], [/ventilador|abanico|piscina|playa/, 'Ventiladores'], [/termo|tomatodo/, 'Termos y tomatodos'],
+  [/juguete|munec|peluche|carrito/, 'Juguetes'], [/olla|sarten|cuchar|taper|cocina|licuadora/, 'Cocina'], [/foco|lampara|luces|led/, 'Iluminación'],
+  [/mochila|lonchera|cartuchera|escolar|colegio/, 'Escolar'], [/valentin|corazon/, 'San Valentín'], [/halloween|calabaza|disfraz/, 'Halloween'],
+];
+const nuevasCategorias = new Set();
+function categoriaDe(p) {
+  if (CATEGORIAS[p.category]) return CATEGORIAS[p.category];
+  nuevasCategorias.add(p.category);
+  const n = (p.name || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const g = ADIVINAR.find(([re]) => re.test(n));
+  return g ? g[1] : 'Otros';
+}
 
 // Regla de la hoja Configuracion (Precios_Tienda.xlsx): mayor = costo + 10; unidad = costo + 17.50 / 18 / 18 / 24 según rango; redondeo hacia arriba al medio sol.
 const medio = (x) => Math.ceil(Math.round(x * 100) / 50) / 2;
@@ -62,7 +76,7 @@ for (const p of datos.productos) {
   salida.push({
     id: p.id,
     nombre: p.name.replace(/\s+/g, ' ').trim(),
-    categoria: CATEGORIAS[p.category] || 'Otros',
+    categoria: categoriaDe(p),
     detalles: limpiarDescripcion(p.description),
     colores: p.hasVariants ? conStock.map((v) => Object.values(v.attributes || {}).join(' ')).filter(Boolean) : [],
     pocas: stock <= 5,
@@ -85,3 +99,4 @@ for (const f of await fs.readdir(path.join(DIR, 'img'))) if (!usadas.has(f)) awa
 console.log(`Listo: ${publico.length} productos disponibles, ${usadas.size} fotos. Actualizado: ${hoy}`);
 const porCat = {}; for (const p of publico) porCat[p.categoria] = (porCat[p.categoria] || 0) + 1;
 console.log(porCat);
+if (nuevasCategorias.size) console.log('Ojo: el importador tiene categorías nuevas (se adivinaron por el nombre):', [...nuevasCategorias].join(', '));
