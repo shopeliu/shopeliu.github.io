@@ -70,6 +70,7 @@ for (const p of datos.productos) {
     costo,
     ...precios(costo),
     nuevo: Date.now() - new Date(p.createdAt).getTime() < 15 * 864e5,
+    fecha: (p.createdAt || '').slice(0, 10),
   });
 }
 salida.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
