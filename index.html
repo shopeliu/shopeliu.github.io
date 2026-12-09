@@ -304,7 +304,11 @@ let cat = 'Todos', q = '', orden = 'dest', cart = [];
 try { cart = JSON.parse(localStorage.getItem('shopeliu-carrito') || '[]').filter((c) => P.some((p) => p.id === c.id)); } catch (e) { cart = []; }
 const guardar = () => { try { localStorage.setItem('shopeliu-carrito', JSON.stringify(cart)); } catch (e) {} };
 $('#wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola ShopEliu 👋 Tengo una consulta.');
-$('#upd').textContent = 'Stock y precios revisados el ' + (window.ACTUALIZADO || '') + '.';
+// Fecha de la última revisión, dicha simple: hoy, ayer o hace N días (hora de Lima).
+$('#upd').textContent = (() => { const iso = window.ACTUALIZADO_ISO; if (!iso) return 'Precios y stock actualizados.';
+  const dia = (d) => Date.parse(new Date(d).toLocaleDateString('en-CA', { timeZone: 'America/Lima' }));
+  const n = Math.round((dia(Date.now()) - dia(iso)) / 864e5);
+  return 'Precios y stock actualizados ' + (n <= 0 ? 'hoy' : n === 1 ? 'ayer' : 'hace ' + n + ' días') + '.'; })();
 
 // Fotos de fondo de cada portada (Pexels, uso gratis). Encima van los productos reales del catálogo.
 const FONDO = { navidad: 'fondos/navidad.jpg', regalos: 'fondos/regalos.jpg', verano: 'fondos/verano.jpg' };
