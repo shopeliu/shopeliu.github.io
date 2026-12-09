@@ -153,7 +153,15 @@ dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
 .it img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#fff}
 .it p{margin:0;font-size:15px;font-weight:600;line-height:1.25}
 .it small{color:var(--soft);font-size:13px;display:block}
-.it .qty button{width:32px;height:32px;font-size:17px}
+.it .qty button{width:36px;height:36px;font-size:18px}
+.it .qty button:disabled{opacity:.3;cursor:default}
+.it{transition:opacity .25s,transform .25s}
+.it.out{opacity:0;transform:translateX(30px)}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:8px}
+.del{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--hot);display:grid;place-items:center}
+.del svg{width:18px;height:18px}
+.del:active{transform:scale(.92)}
+.vaciar{display:block;margin:14px auto 0;border:0;background:none;color:var(--soft);font-size:14px;text-decoration:underline}
 .sum{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:16px 0 4px}
 .note{font-size:13px;color:var(--soft);margin:0 0 16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:0 0}#snow{display:none}}
@@ -376,16 +384,21 @@ function ver(id) {
 function abrirCarrito() {
   const filasC = cart.map((c, i) => { const p = P.find((x) => x.id === c.id); const u = precioDe(p, cantDe(c.id));
     return `<div class="it"><img src="${esc(p.fotos[0])}" alt=""><div><p>${esc(nom(p.nombre))}</p><small>${c.color ? esc(c.color) + ' · ' : ''}${sol(u)} c/u${cantDe(c.id) >= 3 ? ' (mayor)' : ''}</small>
-      <span class="qty" style="margin-top:6px"><button data-i="${i}" data-d="-1" aria-label="Menos">−</button><output>${c.n}</output><button data-i="${i}" data-d="1" aria-label="Más">+</button></span></div>
+      <span class="ctl"><span class="qty"><button data-i="${i}" data-d="-1" aria-label="Quitar una unidad"${c.n < 2 ? ' disabled' : ''}>−</button><output>${c.n}</output><button data-i="${i}" data-d="1" aria-label="Agregar una unidad">+</button></span>
+      <button class="del" data-del="${i}" aria-label="Eliminar ${esc(nom(p.nombre))} del carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div>
       <strong style="white-space:nowrap">${sol(u * c.n)}</strong></div>`; }).join('');
   $('#cbody').innerHTML = cart.length ? `<h2>Tu pedido</h2>${filasC}<div class="sum"><span>Total</span><span>${sol(totalCarrito())}</span></div>
-    <p class="note">El envío se coordina por WhatsApp según tu distrito o ciudad.</p><button class="btn" id="enviar" style="padding:15px;font-size:17px">Pedir por WhatsApp</button>`
+    <p class="note">El envío se coordina por WhatsApp según tu distrito o ciudad.</p><button class="btn" id="enviar" style="padding:15px;font-size:17px">Pedir por WhatsApp</button>
+    <button class="vaciar" id="vaciar">Vaciar carrito</button>`
     : '<h2>Tu carrito está vacío</h2><p class="note">Agrega productos del catálogo para armar tu pedido.</p>';
   if (!$('#cdlg').open) $('#cdlg').showModal();
 }
 $('#cbody').onclick = (e) => {
   const b = e.target.closest('[data-d]');
-  if (b) { const c = cart[+b.dataset.i]; c.n += +b.dataset.d; if (c.n < 1) cart.splice(+b.dataset.i, 1); guardar(); resumen(); return abrirCarrito(); }
+  if (b) { const c = cart[+b.dataset.i]; c.n = Math.max(1, c.n + +b.dataset.d); guardar(); resumen(); return abrirCarrito(); }
+  const d = e.target.closest('[data-del]');
+  if (d) { const fila = d.closest('.it'); fila.classList.add('out'); setTimeout(() => { cart.splice(+d.dataset.del, 1); guardar(); resumen(); abrirCarrito(); }, 250); return; }
+  if (e.target.id === 'vaciar') { cart = []; guardar(); resumen(); return abrirCarrito(); }
   if (e.target.id === 'enviar') pedir(cart);
 };
 function pedir(items) {
