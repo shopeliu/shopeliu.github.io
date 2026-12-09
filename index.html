@@ -62,11 +62,11 @@ header{position:sticky;top:0;z-index:30;background:var(--glass);backdrop-filter:
 .hdots button[aria-current=true]{width:26px;background:var(--ink)}
 .circles{display:flex;gap:16px;overflow-x:auto;padding:26px 0 8px;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .circles::-webkit-scrollbar{display:none}
-@media(min-width:701px){.circles{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:18px;margin:0;padding-left:0;padding-right:0}}
 .tw{position:relative}
 .arr{display:none;position:absolute;top:28%;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font-size:24px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .2s,transform .2s}
 .arr:hover{transform:scale(1.08)}
 .arr.l{left:-8px}.arr.r{right:-8px}
+.tw.cw .arr{top:calc(26px + 14px)}
 .arr[disabled]{opacity:0;pointer-events:none}
 @media(hover:hover) and (min-width:701px){.arr{display:grid;place-items:center}}
 .circ{flex:none;width:80px;border:0;background:none;padding:0;text-align:center;font-size:13px;font-weight:500;line-height:1.2}
@@ -185,7 +185,7 @@ dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
 
 <main class="wrap">
   <section class="hero" aria-label="Destacados"><div class="slides" id="slides"></div><div class="hdots" id="hdots"></div></section>
-  <nav class="circles" id="circles" aria-label="Categorías"></nav>
+  <div class="tw cw"><button class="arr l" aria-label="Categorías anteriores" disabled>‹</button><nav class="circles" id="circles" aria-label="Categorías"></nav><button class="arr r" aria-label="Más categorías">›</button></div>
   <div id="rows"></div>
   <div class="meta" id="todo"><h3 id="gt">Todo el catálogo<small id="total"></small></h3>
     <select id="orden" aria-label="Ordenar"><option value="dest">Destacados</option><option value="az">Nombre A–Z</option><option value="pa">Precio: menor a mayor</option><option value="pd">Precio: mayor a menor</option><option value="nu">Recién llegados</option></select>
@@ -303,12 +303,17 @@ const filas = [...SEC.map((t) => ({ h: t.titulo, s: t.sub, items: t.items, go: '
 $('#rows').innerHTML = filas.map((f) => `<section class="row"><div class="rh"><div><h3>${esc(f.h)}</h3><p>${esc(f.s)}</p></div><button class="more" data-go="${f.go}">Ver todo</button></div>
   <div class="tw"><button class="arr l" aria-label="Anteriores" disabled>‹</button><div class="track">${f.items.slice(0, 12).map(tarjeta).join('').replaceAll('card rv', 'card')}</div><button class="arr r" aria-label="Siguientes">›</button></div></section>`).join('');
 // Flechas para pasar los productos con el mouse (en celular se desliza con el dedo).
-const flechas = (tw) => { const t = tw.querySelector('.track'); const [l, r] = tw.querySelectorAll('.arr');
+const flechas = (tw) => { const t = tw.querySelector('.track, .circles'); const [l, r] = tw.querySelectorAll('.arr');
   const ver = () => { l.disabled = t.scrollLeft < 8; r.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 8; };
-  l.onclick = () => t.scrollBy({ left: -t.clientWidth * 0.85, behavior: 'smooth' });
-  r.onclick = () => t.scrollBy({ left: t.clientWidth * 0.85, behavior: 'smooth' });
+  const mover = (dir) => { const desde = t.scrollLeft, hasta = Math.max(0, Math.min(t.scrollWidth - t.clientWidth, desde + dir * t.clientWidth * 0.85)), t0 = performance.now(), dur = 420;
+    t.style.scrollSnapType = 'none';
+    const paso = (ahora) => { const k = Math.min(1, (ahora - t0) / dur), e = 1 - Math.pow(1 - k, 3); t.scrollLeft = desde + (hasta - desde) * e;
+      if (k < 1) requestAnimationFrame(paso); else { t.style.scrollSnapType = ''; ver(); } };
+    requestAnimationFrame(paso); };
+  l.onclick = () => mover(-1);
+  r.onclick = () => mover(1);
   t.addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver(); };
-document.querySelectorAll('#rows .tw').forEach(flechas);
+document.querySelectorAll('.tw').forEach(flechas);
 
 function lista() {
   const nq = norm(q);
