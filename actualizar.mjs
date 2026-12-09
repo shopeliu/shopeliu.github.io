@@ -77,7 +77,7 @@ salida.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 // El catálogo público NO lleva el costo. El costo queda solo en costos.json (local, no se publica).
 await fs.writeFile(path.join(DIR, 'costos.json'), JSON.stringify(salida.map(({ nombre, costo, mayor, unidad }) => ({ nombre, costo, mayor, unidad })), null, 1));
 const publico = salida.map(({ costo, ...resto }) => resto);
-const hoy = new Date().toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Lima' });
+const hoy = new Date().toLocaleString('es-PE', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'America/Lima' });
 await fs.writeFile(path.join(DIR, 'productos.js'), `window.ACTUALIZADO=${JSON.stringify(hoy)};\nwindow.PRODUCTOS=${JSON.stringify(publico)};\n`);
 const usadas = new Set(publico.flatMap((p) => p.fotos.map((f) => path.basename(f))));
 for (const f of await fs.readdir(path.join(DIR, 'img'))) if (!usadas.has(f)) await fs.unlink(path.join(DIR, 'img', f));

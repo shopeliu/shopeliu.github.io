@@ -161,7 +161,7 @@ try { cart = JSON.parse(localStorage.getItem('shopeliu-carrito') || '[]').filter
 const guardar = () => { try { localStorage.setItem('shopeliu-carrito', JSON.stringify(cart)); } catch (e) {} };
 
 $('#wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola ShopEliu 👋 Tengo una consulta.');
-$('#upd').textContent = 'Precios actualizados al ' + (window.ACTUALIZADO || '') + '.';
+$('#upd').textContent = 'Stock y precios revisados el ' + (window.ACTUALIZADO || '') + '.';
 
 const cats = ['Todos', ...Object.entries(P.reduce((a, p) => (a[p.categoria] = (a[p.categoria] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).map((e) => e[0])];
 $('#chips').innerHTML = cats.map((c) => `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
