@@ -1,0 +1,40 @@
+# Actualiza el catálogo solo, cada 3 horas (y cuando se toque "Run workflow").
+# Lee el catálogo del importador, saca lo agotado, calcula los precios ShopEliu y publica la página.
+name: Actualizar catálogo
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Leer importador y calcular precios
+        env:
+          IMPORTADOR_URL: ${{ secrets.IMPORTADOR_URL }}
+        run: node actualizar.mjs
+      - name: Armar la página (sin costos)
+        run: |
+          mkdir _site
+          cp -r index.html logo.png productos.js img _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
