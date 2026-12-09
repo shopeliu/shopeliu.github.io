@@ -130,8 +130,16 @@ section.row::before{inset:0 -28px;border-radius:26px;border:1px solid color-mix(
 .btn.ok{background:var(--tag);color:var(--tagink)}
 .btn.wa{background:var(--wa);color:var(--waink)}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#todo{scroll-margin-top:20px}
 .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-top:48px}
 .meta small{display:block;color:var(--soft);font:500 14px Figtree,sans-serif;margin-top:6px;letter-spacing:0}
+.vtodo{display:inline-flex;align-items:center;gap:8px;margin-top:12px;border:1px solid var(--line);background:var(--tile);color:var(--ink);border-radius:999px;padding:9px 16px;font:600 14px Figtree,sans-serif;cursor:pointer}
+.vtodo:hover{border-color:var(--tag)}
+.vtodo svg{width:16px;height:16px;fill:none;stroke:var(--tag);stroke-width:2;stroke-linejoin:round}
+.vtodo[hidden],.fintodo[hidden]{display:none}
+.fintodo{display:flex;justify-content:center;padding:0 0 48px}
+.vtodo.grande{margin:0;padding:14px 26px;font-size:15px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vtodo.grande svg{stroke:var(--bg)}
 .meta select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--tile);color:var(--ink);border-radius:10px;padding:8px 10px}
 .empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:60px 0}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding:36px 0 calc(110px + env(safe-area-inset-bottom,0px))}
@@ -253,10 +261,11 @@ dialog::backdrop{background:rgba(5,10,20,.6)}
     </ul></section>
   <div class="tw cw"><button class="arr l" aria-label="Categorías anteriores" disabled>‹</button><nav class="circles" id="circles" aria-label="Categorías"></nav><button class="arr r" aria-label="Más categorías">›</button></div>
   <div id="rows"></div>
-  <div class="meta" id="todo"><h3 id="gt">Todo el catálogo<small id="total"></small></h3>
+  <div class="meta" id="todo"><div><h3 id="gt">Todo el catálogo<small id="total"></small></h3><button class="vtodo" data-todo hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Ver todos los productos</button></div>
     <select id="orden" aria-label="Ordenar"><option value="dest">Destacados</option><option value="az">Nombre A–Z</option><option value="pa">Precio: menor a mayor</option><option value="pd">Precio: mayor a menor</option><option value="nu">Recién llegados</option></select>
   </div>
   <section class="grid" id="grid"></section>
+  <div class="fintodo" hidden><button class="vtodo grande" data-todo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Ver todos los productos</button></div>
 </main>
 
 <section class="wrap envios" id="envios" aria-labelledby="et">
@@ -428,7 +437,8 @@ function filtrar(c, bajar = true) {
   cat = c; document.querySelectorAll('.circ').forEach((x) => x.setAttribute('aria-pressed', x.dataset.c === c));
   pintar(); if (bajar) $('#todo').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) filtrar(g.dataset.go); });
+document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) filtrar(g.dataset.go);
+  if (e.target.closest('[data-todo]')) { q = ''; $('#q').value = ''; filtrar('Todos'); } });
 
 // ---------- Tarjetas ----------
 const tarjeta = (p) => { const t = temporadaDe(p);
@@ -471,6 +481,7 @@ function pintar() {
   const nombreCat = cat === 'Todos' ? 'Todo el catálogo' : cat === 'pocas' ? 'Últimas unidades' : cat === 'nuevos' ? 'Recién llegados' : cat.startsWith('temp:') ? SEC.find((x) => 'temp:' + x.id === cat).titulo : cat;
   $('#gt').firstChild.textContent = q ? `Resultados para “${q}”` : nombreCat;
   $('#total').textContent = l.length + (l.length === 1 ? ' producto' : ' productos');
+  { const filtrado = cat !== 'Todos' || !!q; document.querySelectorAll('[data-todo]').forEach((b) => (b.hidden = !filtrado)); $('.fintodo').hidden = !filtrado; }
   $('#grid').innerHTML = l.length ? l.map(tarjeta).join('') : '<p class="empty">No encontramos ese producto. Prueba con otra palabra.</p>';
   observar();
 }
