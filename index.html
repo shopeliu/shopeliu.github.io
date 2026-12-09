@@ -72,26 +72,35 @@ header{position:sticky;top:0;z-index:30;background:rgba(16,27,45,.9);backdrop-fi
 @media(max-width:700px){.slide{grid-template-columns:minmax(0,1fr);min-height:0;gap:10px;padding:18px 20px 26px}.vit{order:-1;height:250px}.vit .m{width:58%;right:5%}.vit .s{width:36%}.vit .s1{left:2%}.vit .s2{left:8%}.motif{width:260px;height:260px;left:auto;right:-80px;bottom:-70px}}
 .perks{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0}
 .perks li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.25}
+.perks a{display:contents;color:inherit;text-decoration:none}
 .perks svg{flex:none;width:22px;height:22px;color:var(--tag)}
 @media(max-width:700px){.perks li{flex-direction:column;align-items:flex-start;gap:6px;padding:10px;font-size:12.5px}}
 .hdots{display:flex;gap:6px;justify-content:center;margin-top:12px}
 .hdots button{width:22px;height:4px;border-radius:2px;border:0;background:var(--line);padding:0}
 .hdots button[aria-current=true]{background:var(--ink)}
-/* Categorías */
-.circles{display:flex;gap:8px;overflow-x:auto;padding:22px 0 6px;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+/* Categorías: portadas redondas como historias destacadas */
+.circles{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:24px 0 8px;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .circles::-webkit-scrollbar{display:none}
-.circ{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;white-space:nowrap}
-.circ:hover{border-color:var(--soft)}
-.circ[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.circ.sea::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s1);margin-right:8px;vertical-align:1px}
+.circ{flex:none;width:84px;border:0;background:none;padding:0;text-align:center;font-size:12.5px;font-weight:600;line-height:1.2;color:var(--ink)}
+.cov{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--cc) 70%,#fff),var(--cc) 60%,color-mix(in srgb,var(--cc) 75%,#000));box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--line);transition:box-shadow .2s,transform .2s}
+.cov svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.circ:hover .cov{transform:translateY(-2px)}
+.circ[aria-pressed=true] .cov{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--tag)}
 .tw{position:relative}
 .arr{display:none;position:absolute;top:28%;z-index:3;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--tile);color:var(--ink);font-size:22px;line-height:1}
 .arr.l{left:-10px}.arr.r{right:-10px}
-.tw.cw .arr{top:22px;width:38px;height:38px}
+.tw.cw .arr{top:42px;width:38px;height:38px}
 .arr[disabled]{opacity:0;pointer-events:none}
 @media(hover:hover) and (min-width:701px){.arr{display:grid;place-items:center}}
 /* Filas */
-section.row{padding-top:40px}
+section.row{position:relative;margin-top:28px;padding:30px 0 22px;isolation:isolate}
+section.row::before{content:'';position:absolute;z-index:-1;inset:0 calc(-1*max(4vw,16px));background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 17%,var(--bg)) 0,color-mix(in srgb,var(--rc) 7%,var(--bg)) 55%,var(--bg) 100%);border-top:3px solid var(--rc)}
+@media(min-width:1100px){section.row .track{margin:0;padding-left:0;padding-right:0;scroll-padding-inline:0}
+section.row::before{inset:0 -28px;border-radius:26px;border:1px solid color-mix(in srgb,var(--rc) 30%,transparent);border-top:3px solid var(--rc)}}
+.rh h3{display:flex;align-items:center;gap:12px}
+.rh h3::before{content:'';flex:none;width:6px;height:.9em;border-radius:3px;background:var(--rc)}
+.row .more{text-decoration:none;border:1px solid color-mix(in srgb,var(--rc) 60%,transparent);border-radius:999px;padding:8px 16px;font-size:14px}
+.row .more:hover{background:var(--rc);color:#fff;border-color:var(--rc)}
 .rh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
 .rh h3,.meta h3{font-family:var(--d);font-stretch:85%;font-size:clamp(28px,3.4vw,40px);line-height:1;letter-spacing:-.015em;margin:0;font-weight:800}
 .rh p{margin:6px 0 0;color:var(--soft);font-size:15px}
@@ -126,7 +135,19 @@ section.row{padding-top:40px}
 .meta select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--tile);color:var(--ink);border-radius:10px;padding:8px 10px}
 .empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:60px 0}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding:36px 0 calc(110px + env(safe-area-inset-bottom,0px))}
-footer strong{color:var(--ink);font-family:var(--d);font-size:22px}
+footer .flogo{height:34px;width:auto;filter:invert(1);margin-bottom:6px}
+.envios{padding-top:8px;padding-bottom:48px}
+.envios h3{font-family:var(--d);font-stretch:85%;font-size:clamp(28px,3.4vw,40px);line-height:1;margin:0 0 16px;font-weight:800}
+.env{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.env{grid-template-columns:minmax(0,1fr)}}
+.env article{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--tile)}
+.env h4{margin:0 0 4px;font-size:18px}
+.env p{margin:0;color:var(--soft);font-size:14.5px}
+.ei{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:var(--tag);color:var(--tagink)}
+.ei svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.eis{flex:none;display:grid;gap:8px}
+.chip{display:grid;place-items:center;width:112px;height:34px;border-radius:10px;padding:0 12px}
+.chip img{max-width:100%;max-height:16px}
 footer a{color:var(--wa);font-weight:700;text-decoration:none}
 .float{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,170%);z-index:25;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--wa);color:var(--waink);border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .4s cubic-bezier(.2,1.2,.4,1);width:min(420px,calc(100% - 32px));border:0;font-weight:700}
 .float.on{transform:translate(-50%,0)}
@@ -198,7 +219,7 @@ dialog::backdrop{background:rgba(5,10,20,.6)}
   <section class="hero" aria-label="Destacados"><div class="slides" id="slides"></div><div class="hdots" id="hdots"></div>
     <ul class="perks">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20l-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>Precio por mayor desde 3 iguales</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Envíos a Lima y provincias</li>
+      <li><a href="#envios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Envíos a Lima y provincias</a></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>Pides por WhatsApp</li>
     </ul></section>
   <div class="tw cw"><button class="arr l" aria-label="Categorías anteriores" disabled>‹</button><nav class="circles" id="circles" aria-label="Categorías"></nav><button class="arr r" aria-label="Más categorías">›</button></div>
@@ -209,8 +230,15 @@ dialog::backdrop{background:rgba(5,10,20,.6)}
   <section class="grid" id="grid"></section>
 </main>
 
+<section class="wrap envios" id="envios" aria-labelledby="et">
+  <h3 id="et">Así te llega tu pedido</h3>
+  <div class="env">
+    <article><div class="ei moto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5a2.5 2.5 0 1 0 0-.01M19 18.5a2.5 2.5 0 1 0 0-.01M7.5 18h7l2.5-5h-6l-2-3H6M14 7h3l2 6M17 7l1-2"/></svg></div><div><h4>Lima</h4><p>Delivery con nuestro propio motorizado. El costo depende de tu distrito y te lo confirmamos por WhatsApp antes de cerrar tu pedido.</p></div></article>
+    <article><div class="eis"><span class="chip" style="background:#EE2A2F"><img src="envios/shalom.svg" alt="Shalom"></span><span class="chip" style="background:#F9B52F"><img src="envios/olva.svg" alt="Olva Courier"></span></div><div><h4>Provincias</h4><p>Enviamos a todo el Perú por Shalom u Olva Courier. El costo del envío depende de tu ciudad y te lo confirmamos antes de cerrar tu pedido.</p></div></article>
+  </div>
+</section>
 <footer><div class="wrap">
-  <p><strong>ShopEliu</strong><br>Productos para tu casa. Envíos a Lima y provincias.</p>
+  <img class="flogo" src="logo.png" alt="ShopEliu"><p>Productos para tu casa. Envíos a Lima y provincias.</p>
   <p>Desde 3 unidades del mismo producto pagas precio por mayor.<br>¿Dudas? Escríbenos al <a id="wa" href="#">WhatsApp +51 904 838 872</a></p>
   <p id="upd"></p>
 </div></footer>
@@ -280,6 +308,39 @@ $('#upd').textContent = 'Stock y precios revisados el ' + (window.ACTUALIZADO ||
 
 // Fotos de fondo de cada portada (Pexels, uso gratis). Encima van los productos reales del catálogo.
 const FONDO = { navidad: 'fondos/navidad.jpg', regalos: 'fondos/regalos.jpg', verano: 'fondos/verano.jpg' };
+// Portadas de las categorías (como historias destacadas): color propio + ícono de línea blanco.
+const ICONO = {
+  todo: ['#F3EEE4', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', '#101B2D'],
+  navidad: ['#C8102E', 'M12 2l4.5 6H14l4 5.5h-3l4 5.5H5l4-5.5H6L10 8H7.5zM12 19v3'],
+  anionuevo: ['#E0A800', 'M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'],
+  sanvalentin: ['#E0245E', 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],
+  clases: ['#1E5BD8', 'M4 20l1.5-5L16 4.5a2.1 2.1 0 0 1 3 3L8.5 18zM14 6.5l3 3'],
+  madre: ['#C2306B', 'M12 7.5a2.5 2.5 0 1 0 0 .01M12 10v11M12 14c-3 0-5-2-5-5M12 16c3 0 5-2 5-5'],
+  padre: ['#245A9C', 'M14.5 6.5a3.5 3.5 0 0 0-4.6 4.6L4 17l3 3 5.9-5.9a3.5 3.5 0 0 0 4.6-4.6l-2.2 2.2-2.1-.6-.6-2.1z'],
+  patrias: ['#D21F3C', 'M5 21V4M5 4h14v9H5'],
+  halloween: ['#F26B1D', 'M12 7c-4.5 0-7 2.7-7 6.5S7.5 20 12 20s7-2.7 7-6.5S16.5 7 12 7zM12 7V4.5M12 4.5c1 0 2 .5 2.5 1.5M9.5 12l1 1M14.5 12l-1 1M9.5 16h5'],
+  verano: ['#FF9A1F', 'M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'],
+  'cocina': ['#E4572E', 'M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9.5 7V4M14.5 7V4'],
+  'juguetes': ['#F4A300', 'M8 6.5a2 2 0 1 0-.01 0M16 6.5a2 2 0 1 0-.01 0M17.5 13a5.5 5.5 0 1 1-11 0a5.5 5.5 0 1 1 11 0M10 12h.01M14 12h.01M10.5 15.5c1 .7 2 .7 3 0'],
+  'bebes y ninos': ['#4FA3E0', 'M10 3h4v3h-4zM8.5 8.5L10 6h4l1.5 2.5V19a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2zM8.5 12H11M8.5 15.5H11'],
+  'muebles y organizacion': ['#9A6B47', 'M4 4h16v16H4zM4 10h16M4 15h16M11 7h2M11 12.5h2M11 17.5h2'],
+  'termos y tomatodos': ['#1FA59A', 'M10 2h4v3h-4zM9 5h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8zM8 11h8'],
+  'herramientas y jardin': ['#6C8A2B', 'M14.5 6.5a3.5 3.5 0 0 0-4.6 4.6L4 17l3 3 5.9-5.9a3.5 3.5 0 0 0 4.6-4.6l-2.2 2.2-2.1-.6-.6-2.1z'],
+  'bano': ['#3B82C4', 'M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V5.5a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2'],
+  'salud y cuidado personal': ['#E0457B', 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10zM12 9v6M9 12h6'],
+  'tecnologia': ['#5B5FE0', 'M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2'],
+  'electrohogar': ['#7A5AF8', 'M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5'],
+  'belleza y accesorios': ['#D94FA0', 'M6 9l6-6 6 6-6 12zM6 9h12M9.5 9L12 3l2.5 6L12 21'],
+  'ventiladores': ['#2BB5E8', 'M19 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M13.2 10a1.2 1.2 0 1 1-2.4 0a1.2 1.2 0 1 1 2.4 0M12 8.8c-.4-2 .4-3.7 2.3-4M13.1 10.6c2 .4 3.2 1.9 2.8 3.6M10.9 10.6c-1.6 1.2-3.5 1-4.3-.6M12 17v3M8 21h8'],
+  'iluminacion': ['#E8B400', 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'],
+  'tachos': ['#4C9A6A', 'M4 7h16M10 3h4M6 7l1 14h10l1-14M10 11v6M14 11v6'],
+  'autos': ['#D2472A', 'M3 16v-3l2-5h14l2 5v3zM3 16v3h3v-3M18 16v3h3v-3M7 13h.01M17 13h.01'],
+  'escolar': ['#1E5BD8', 'M4 20l1.5-5L16 4.5a2.1 2.1 0 0 1 3 3L8.5 18zM14 6.5l3 3'],
+  'san valentin': ['#E0245E', 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],
+  'otros': ['#64748B', 'M5 12h.01M12 12h.01M19 12h.01'],
+};
+const portada = (clave, nombre, dato) => { const [c, d, tinta] = ICONO[clave] || ICONO.otros;
+  return `<button class="circ" style="--cc:${c}" data-c="${esc(dato)}" aria-pressed="${dato === 'Todos'}"><span class="cov"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:${tinta || '#fff'}"><path d="${d}"/></svg></span>${esc(nombre)}</button>`; };
 const MOTIVO = {
   estrellas: () => { let d = ''; for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a), p = (r, w) => [50 + c * r - s * w, 50 + s * r + c * w].map((n) => n.toFixed(1)).join(' ');
     d += 'M50 50L' + p(46, 0) + 'M' + p(26, 0) + 'L' + p(36, 9) + 'M' + p(26, 0) + 'L' + p(36, -9) + 'M' + p(14, 0) + 'L' + p(20, 6) + 'M' + p(14, 0) + 'L' + p(20, -6); } return d; },
@@ -298,7 +359,7 @@ const etiqueta = (p) => `<span class="pt"><b>${sol(p.unidad)}</b><small>3 o más
 const pocas = P.filter((p) => p.pocas);
 const nuevos = [...P].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '')).slice(0, 12);
 const slides = [
-  ...SEC.map((t) => ({ t: t.titulo, s: t.sub, c: t.esExtra ? '#1E8A52' : t.c1, tx: t.esExtra ? '#fff' : t.tx || '#fff', p: t.esExtra ? 'regalo' : t.pat, f: FONDO[t.esExtra ? 'regalos' : t.id], items: t.items, go: 'temp:' + t.id, b: t.esExtra ? 'Ver regalos' : 'Ver ' + t.nombre })),
+  ...SEC.map((t) => ({ t: t.titulo, s: t.sub, c: t.esExtra ? '#4B2380' : t.c1, tx: t.esExtra ? '#fff' : t.tx || '#fff', p: t.esExtra ? 'regalo' : t.pat, f: FONDO[t.esExtra ? 'regalos' : t.id], items: t.items, go: 'temp:' + t.id, b: t.esExtra ? 'Ver regalos' : 'Ver ' + t.nombre })),
   { t: 'Se están agotando', s: 'Lo que más sale. Quedan pocas unidades.', c: '#3A4C6E', tx: '#fff', p: 'anillos', items: pocas, go: 'pocas', b: 'Ver últimas unidades' },
 ].filter((s) => s.items.length >= 3);
 $('#slides').innerHTML = slides.map((s, i) => { const f = s.go === 'pocas' ? [...s.items].sort((a, b) => b.unidad - a.unidad).slice(0, 3) : s.items.slice(0, 3); const [m, a, b] = f;
@@ -319,9 +380,9 @@ sl.addEventListener('pointerdown', reinicia); reinicia();
 const conteo = P.reduce((a, p) => (a[p.categoria] = (a[p.categoria] || 0) + 1, a), {});
 const cats = Object.keys(conteo).sort((a, b) => conteo[b] - conteo[a]).filter((c) => !ACT.some((t) => t.nombre === c));
 const fotoCat = (c) => (P.find((p) => p.categoria === c && !esTemporada(p)) || P.find((p) => p.categoria === c)).fotos[0];
-$('#circles').innerHTML = `<button class="circ" data-c="Todos" aria-pressed="true">Todo</button>` +
-  ACT.map((t) => `<button class="circ sea" style="--s1:${t.c1}" data-c="temp:${t.id}" aria-pressed="false">${esc(t.nombre)}</button>`).join('') +
-  cats.map((c) => `<button class="circ" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('');
+$('#circles').innerHTML = portada('todo', 'Todo', 'Todos') +
+  ACT.map((t) => portada(t.id, t.nombre, 'temp:' + t.id)).join('') +
+  cats.map((c) => portada(norm(c), c, c)).join('');
 $('#circles').onclick = (e) => { const b = e.target.closest('.circ'); if (b) filtrar(b.dataset.c); };
 function filtrar(c, bajar = true) {
   cat = c; document.querySelectorAll('.circ').forEach((x) => x.setAttribute('aria-pressed', x.dataset.c === c));
@@ -335,10 +396,10 @@ const tarjeta = (p) => { const t = temporadaDe(p);
   return `<article class="card"><button class="ph" data-ver="${p.id}" aria-label="Ver ${esc(nom(p.nombre))}"><img loading="lazy" src="${esc(p.fotos[0])}" alt="">${tag}${etiqueta(p)}</button>
   <div class="info"><h4 class="name" data-ver="${p.id}">${esc(nom(p.nombre))}</h4>
   <div class="add"><button class="btn" data-add="${p.id}">Agregar</button></div></div></article>`; };
-const filas = [...SEC.map((t) => ({ h: t.titulo, s: t.sub, items: t.items, go: 'temp:' + t.id })),
-  { h: 'Se están agotando', s: 'Quedan pocas unidades de estos productos.', items: pocas, go: 'pocas' },
-  { h: 'Recién llegados', s: 'Lo último que entró al catálogo.', items: nuevos, go: 'nuevos' }].filter((f) => f.items.length >= 3);
-$('#rows').innerHTML = filas.map((f) => `<section class="row"><div class="rh"><div><h3>${esc(f.h)}</h3><p>${esc(f.s)}</p></div><button class="more" data-go="${f.go}">Ver todo</button></div>
+const filas = [...SEC.map((t) => ({ h: t.titulo, s: t.sub, items: t.items, go: 'temp:' + t.id, c: t.esExtra ? '#9D6BFF' : t.c1 })),
+  { h: 'Se están agotando', s: 'Quedan pocas unidades de estos productos.', items: pocas, go: 'pocas', c: '#4F8BFF' },
+  { h: 'Recién llegados', s: 'Lo último que entró al catálogo.', items: nuevos, go: 'nuevos', c: '#FFD23F' }].filter((f) => f.items.length >= 3);
+$('#rows').innerHTML = filas.map((f) => `<section class="row" style="--rc:${f.c}"><div class="rh"><div><h3>${esc(f.h)}</h3><p>${esc(f.s)}</p></div><button class="more" data-go="${f.go}">Ver todo</button></div>
   <div class="tw"><button class="arr l" aria-label="Anteriores" disabled>‹</button><div class="track">${f.items.slice(0, 12).map(tarjeta).join('')}</div><button class="arr r" aria-label="Siguientes">›</button></div></section>`).join('');
 // Flechas para pasar los productos con el mouse (en celular se desliza con el dedo).
 const flechas = (tw) => { const t = tw.querySelector('.track, .circles'); const [l, r] = tw.querySelectorAll('.arr');
