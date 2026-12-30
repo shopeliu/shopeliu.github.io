@@ -326,7 +326,7 @@ const TEMPORADAS = [
   { id: 'halloween', desde: '10-15', hasta: '10-31', nombre: 'Halloween', titulo: 'Halloween', sub: 'Disfraces, luces y dulces.', c1: '#F26B1D', c2: '#1C1C1E', tx: '#1A0A00', pat: 'puntos',
     es: hay(/halloween|calabaza|bruja|luces|disfraz/), fuerte: /halloween|calabaza|bruja|disfraz/ },
   { id: 'verano', desde: '12-01', hasta: '03-31', nombre: 'Verano', titulo: 'Llegó el calor', sub: 'Ventiladores, playa y todo para refrescarte.', c1: '#FF9A1F', c2: '#2BB5E8', tx: '#2A1300', pat: 'sol',
-    es: hay(/ventilador|player|toldo|visera|tomatodo|mosquito|humidific|piscina|sombrilla|abanico|vaso/), top: /ventilador|humidific|piscina|abanico/, fuerte: /ventilador|piscina|playa|verano/ },
+    es: hay(/ventilador|player|toldo|visera|tomatodo|mosquito|zancudo|humidific|piscina|sombrilla|abanico|vaso/), top: /ventilador|humidific|piscina|abanico/, fuerte: /ventilador|piscina|playa|verano/ },
 ];
 const md = (d) => String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 // Para revisar una temporada antes de que llegue: index.html?fecha=12-26 (solo cambia lo que ves tú, no la tienda).
