@@ -314,7 +314,7 @@ const TEMPORADAS = [
   { id: 'anionuevo', desde: '12-25', hasta: '01-01', nombre: 'Año Nuevo', titulo: 'Recibe el Año Nuevo', sub: 'Luces, mesa y detalles para la gran noche.', c1: '#F2B705', c2: '#1B1B3A', tx: '#2A1E00', pat: 'confeti',
     es: (p) => /luces|copas|vino|bandeja|mantel|amarill|ano nuevo|cotillon/.test(txt(p)) && !/navid|navide|grinch|papa noel|santa|gnomo|reno/.test(txt(p)), fuerte: /ano nuevo|cotillon|2027|2028/ },
   { id: 'sanvalentin', desde: '02-01', hasta: '02-14', nombre: 'San Valentín', titulo: 'Regalos para San Valentín', sub: 'Detalles que enamoran.', c1: '#E0245E', c2: '#FFD0DC', pat: 'corazones',
-    es: hay(/joyero|termo|tomatodo|masajeador|belleza|peluche|taza|vaso|copas|corazon/), fuerte: /valentin|corazon|amor/ },
+    es: (p) => /joyero|termo|tomatodo|masajeador|belleza|peluche|taza|vaso|copas|corazon/.test(txt(p)) && !/visera|guante|organizador/.test(txt(p)), fuerte: /valentin|corazon|amor/ },
   { id: 'clases', desde: '02-10', hasta: '03-31', nombre: 'Regreso a clases', titulo: 'Regreso a clases', sub: 'Todo para el cole y la lonchera.', c1: '#1E5BD8', c2: '#FFD23F', pat: 'cuaderno',
     es: hay(/lapiz|marcador|regla|tomatodo|termo|taper|lonchera|mochila|cartuchera|pizarra/), fuerte: /escolar|colegio|mochila|lonchera|cartuchera/ },
   { id: 'madre', desde: '04-20', hasta: '05-12', nombre: 'Día de la Madre', titulo: 'Para mamá', sub: 'Regalos útiles para la reina de la casa.', c1: '#C2306B', c2: '#FFD6E5', pat: 'flores',
